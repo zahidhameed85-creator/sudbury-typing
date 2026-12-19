@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sudbury | Fast, Reliable Online Typing & Document Services in Dubai</title>
+    <meta name="description" content="Online typing, visa processing, Emirates ID forms, DED trade license renewals, and Civil Defence approvals across Dubai, Sharjah & Ajman. Operated by Zahid Hameed.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#0F172A',
+                            light: '#1E293B',
+                            dark: '#020617',
+                        },
+                        gold: {
+                            DEFAULT: '#D97706',
+                            light: '#F59E0B',
+                            dark: '#B45309',
+                        },
+                        whatsapp: {
+                            DEFAULT: '#16A34A',
+                            hover: '#15803D',
+                        },
+                        slatebg: '#F8FAFC',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Subtle pulsing animation for the floating WhatsApp button */
+        @keyframes soft-pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.55);
+            }
+            50% {
+                box-shadow: 0 0 0 12px rgba(22, 163, 74, 0);
+            }
+        }
+        .whatsapp-pulse {
+            animation: soft-pulse 2.5s infinite;
+        }
+        
+        /* Smooth background grid pattern for hero */
+        .hero-pattern {
+            background-image: radial-gradient(rgba(217, 119, 6, 0.12) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 font-sans antialiased selection:bg-gold/20 selection:text-navy">
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- Brand Logo / Wordmark -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <!-- Clean Geometric Emblem SVG -->
+                    <svg class="w-10 h-10 flex-shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <rect width="40" height="40" rx="10" fill="#0F172A"/>
+                        <path d="M12 13.5C12 12.6716 12.6716 12 13.5 12H23L28 17V26.5C28 27.3284 27.3284 28 26.5 28H13.5C12.6716 28 12 27.3284 12 26.5V13.5Z" stroke="#FFFFFF" stroke-width="2"/>
+                        <path d="M22.5 12V17.5H28" stroke="#D97706" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M16 20H24" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M16 24H21" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-navy leading-none">Sudbury</span>
+                        <span class="text-[11px] font-medium text-gold uppercase tracking-widest mt-0.5">Dubai Typing Services</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8" aria-label="Primary Navigation">
+                    <a href="#services" class="text-sm font-medium text-slate-600 hover:text-navy transition-colors">Services</a>
+                    <a href="#how-it-works" class="text-sm font-medium text-slate-600 hover:text-navy transition-colors">How It Works</a>
+                    <a href="#why-sudbury" class="text-sm font-medium text-slate-600 hover:text-navy transition-colors">Why Sudbury</a>
+                    <a href="#contact" class="text-sm font-medium text-slate-600 hover:text-navy transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right CTA & Mobile Menu Button -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/971566768866" target="_blank" rel="noopener noreferrer" 
+                       class="inline-flex items-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm hover:shadow transition-all duration-200">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span class="hidden sm:inline">WhatsApp Now</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:text-navy hover:bg-slate-100 focus:outline-none" aria-label="Toggle navigation menu" aria-expanded="false">
+                        <i class="fa-solid fa-bars text-xl" id="menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-100 bg-white px-4 pt-2 pb-5 space-y-1 shadow-lg">
+            <a href="#services" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy">Services</a>
+            <a href="#how-it-works" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy">How It Works</a>
+            <a href="#why-sudbury" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy">Why Sudbury</a>
+            <a href="#contact" class="mobile-link block px-3 py-3 rounded-lg text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-navy">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section -->
+        <section class="relative bg-navy text-white overflow-hidden">
+            <!-- Decorative subtle background pattern & gradient glow -->
+            <div class="absolute inset-0 hero-pattern opacity-70 pointer-events-none"></div>
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 lg:py-28">
+                <div class="max-w-3xl mx-auto text-center">
+                    
+                    <!-- Small Eyebrow Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-gold-light text-xs sm:text-sm font-medium mb-6 backdrop-blur-sm">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Fast, Reliable Online Typing &amp; Document Services in Dubai</span>
+                    </div>
+
+                    <!-- Strong Headline -->
+                    <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight text-white mb-6">
+                        Online Typing &amp; Government Documentation Services in Dubai
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-base sm:text-lg lg:text-xl text-slate-300 leading-relaxed mb-10 max-w-2xl mx-auto">
+                        Skip the queues. Get accurate visa typing, Emirates ID forms, company formation paperwork, Civil Defence approvals, and PRO coordination handled online—fast and hassle-free.
+                    </p>
+
+                    <!-- Dual CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                        <a href="https://wa.me/971566768866" target="_blank" rel="noopener noreferrer" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold text-base px-8 py-4 rounded-xl shadow-lg shadow-whatsapp/25 transition-all duration-200 hover:-translate-y-0.5">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>Chat on WhatsApp</span>
+                        </a>
+                        <a href="#contact" 
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-base px-8 py-4 rounded-xl transition-all duration-200 backdrop-blur-sm">
+                            <i class="fa-regular fa-file-lines"></i>
+                            <span>Request a Quote</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges Row -->
+                    <div class="pt-8 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 text-slate-300 text-xs sm:text-sm font-medium">
+                        <div class="flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-laptop text-gold-light"></i>
+                            <span>100% Online Process</span>
+                        </div>
+                        <div class="flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-clock text-gold-light"></i>
+                            <span>Same-Day Turnaround</span>
+                        </div>
+                        <div class="flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-shield-halved text-gold-light"></i>
+                            <span>Confidential &amp; Secure</span>
+                        </div>
+                        <div class="flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-location-dot text-gold-light"></i>
+                            <span>Dubai &bull; Sharjah &bull; Ajman</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Core Services Grid -->
+        <section id="services" class="py-20 sm:py-24 bg-slatebg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-gold font-semibold text-sm uppercase tracking-wider">What We Do</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy mt-2 mb-4">Core Typing &amp; Documentation Services</h2>
+                    <p class="text-slate-600 text-base sm:text-lg">Accurate, compliant application typing for individuals, families, and businesses across the UAE—handled completely online.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Service 1 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/70 hover:shadow-lg hover:border-gold/40 transition-all duration-300 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-navy/5 text-gold flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-passport"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-navy mb-3">Visa &amp; Immigration Typing</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow">
+                            Residence, family, tourist, and golden visa applications, renewals, and cancellations typed and submitted accurately.
+                        </p>
+                    </div>
+
+                    <!-- Service 2 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/70 hover:shadow-lg hover:border-gold/40 transition-all duration-300 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-navy/5 text-gold flex items-center justify-center text-xl mb-6">
+                            <i class="fa-regular fa-id-card"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-navy mb-3">Emirates ID &amp; Medical Forms</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow">
+                            New Emirates ID applications, renewals, replacements, and fast typing for DHA and medical fitness centers.
+                        </p>
+                    </div>
+
+                    <!-- Service 3 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/70 hover:shadow-lg hover:border-gold/40 transition-all duration-300 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-navy/5 text-gold flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-navy mb-3">Business &amp; Licensing Documentation</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow">
+                            DET / DED trade license renewals, amendments, e-Trader, and freelance permit application paperwork.
+                        </p>
+                    </div>
+
+                    <!-- Service 4 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/70 hover:shadow-lg hover:border-gold/40 transition-all duration-300 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-navy/5 text-gold flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-shield-cat"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-navy mb-3">Civil Defence &amp; Compliance Coordination</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow">
+                            DCD approval submissions, inspection scheduling, and essential safety and regulatory paperwork.
+                        </p>
+                    </div>
+
+                    <!-- Service 5 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/70 hover:shadow-lg hover:border-gold/40 transition-all duration-300 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-navy/5 text-gold flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-building-user"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-navy mb-3">Real Estate &amp; Ejari Support</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow">
+                            Tenancy contract typing, Ejari registration support, and property transaction documentation.
+                        </p>
+                    </div>
+
+                    <!-- Service 6 -->
+                    <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200/70 hover:shadow-lg hover:border-gold/40 transition-all duration-300 flex flex-col">
+                        <div class="w-12 h-12 rounded-xl bg-navy/5 text-gold flex items-center justify-center text-xl mb-6">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-navy mb-3">General &amp; Corporate Typing</h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed flex-grow">
+                            NOCs, legal and commercial letters, power of attorney drafts, professional formatting, and official applications.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. How It Works (3-Step Horizontal Flow) -->
+        <section id="how-it-works" class="py-20 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-gold font-semibold text-sm uppercase tracking-wider">Simple Process</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy mt-2 mb-4">How It Works</h2>
+                    <p class="text-slate-600 text-base sm:text-lg">Get your typing and government forms completed without leaving your home or office.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 relative">
+                    
+                    <!-- Connector Line on Desktop -->
+                    <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-0.5 bg-slate-200 -z-0"></div>
+
+                    <!-- Step 1 -->
+                    <div class="relative z-10 flex flex-col items-center text-center">
+                        <div class="w-24 h-24 rounded-2xl bg-slatebg border-2 border-gold/30 shadow-sm flex flex-col items-center justify-center mb-6">
+                            <span class="text-xs font-bold text-gold uppercase tracking-wider">Step 01</span>
+                            <i class="fa-brands fa-whatsapp text-3xl text-navy mt-1"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-navy mb-2">Send Documents via WhatsApp or Email</h3>
+                        <p class="text-slate-600 text-sm sm:text-base max-w-xs">
+                            Snap clear photos or share PDFs of your required documents directly with Zahid.
+                        </p>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative z-10 flex flex-col items-center text-center">
+                        <div class="w-24 h-24 rounded-2xl bg-slatebg border-2 border-gold/30 shadow-sm flex flex-col items-center justify-center mb-6">
+                            <span class="text-xs font-bold text-gold uppercase tracking-wider">Step 02</span>
+                            <i class="fa-solid fa-magnifying-glass-chart text-3xl text-navy mt-1"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-navy mb-2">Review &amp; Fast Processing</h3>
+                        <p class="text-slate-600 text-sm sm:text-base max-w-xs">
+                            Applications are accurately typed, double-checked for compliance, and submitted online.
+                        </p>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative z-10 flex flex-col items-center text-center">
+                        <div class="w-24 h-24 rounded-2xl bg-slatebg border-2 border-gold/30 shadow-sm flex flex-col items-center justify-center mb-6">
+                            <span class="text-xs font-bold text-gold uppercase tracking-wider">Step 03</span>
+                            <i class="fa-solid fa-circle-check text-3xl text-whatsapp mt-1"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-navy mb-2">Receive Confirmation</h3>
+                        <p class="text-slate-600 text-sm sm:text-base max-w-xs">
+                            Get your completed forms, official receipts, and tracking updates digitally.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Why Choose Sudbury (2x2 Feature Grid) -->
+        <section id="why-sudbury" class="py-20 sm:py-24 bg-navy text-white relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-gold-light font-semibold text-sm uppercase tracking-wider">The Sudbury Advantage</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2 mb-4">Why Choose Sudbury</h2>
+                    <p class="text-slate-300 text-base sm:text-lg">Reliable freelance typing backed by deep UAE administrative experience.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                    
+                    <!-- Feature 1 -->
+                    <div class="bg-navy-light/90 border border-white/10 rounded-2xl p-8 flex gap-5 hover:border-gold/50 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold-light flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Experienced UAE Documentation Specialist</h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                14+ years navigating UAE processes, government portals, and compliance requirements.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="bg-navy-light/90 border border-white/10 rounded-2xl p-8 flex gap-5 hover:border-gold/50 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold-light flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-solid fa-tag"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Transparent, Upfront Pricing</h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                No hidden office fees or surprise markups—pay only for the exact typing services you need.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="bg-navy-light/90 border border-white/10 rounded-2xl p-8 flex gap-5 hover:border-gold/50 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold-light flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-solid fa-house-laptop"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Zero Travel Required</h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                Save time on traffic and waiting rooms. Everything is handled remotely via WhatsApp and email.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Feature 4 -->
+                    <div class="bg-navy-light/90 border border-white/10 rounded-2xl p-8 flex gap-5 hover:border-gold/50 transition-colors">
+                        <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold-light flex items-center justify-center text-xl flex-shrink-0">
+                            <i class="fa-solid fa-check-double"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-white mb-2">Fast &amp; Accurate Submissions</h3>
+                            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                                Every form is carefully double-checked to prevent costly rejections, typos, or processing delays.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Direct Contact / Request Quote Section -->
+        <section id="contact" class="py-20 sm:py-24 bg-slatebg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-gold font-semibold text-sm uppercase tracking-wider">Get In Touch</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy mt-2 mb-4">Request a Quote or Start Immediately</h2>
+                    <p class="text-slate-600 text-base sm:text-lg">Reach out directly to Zahid Hameed for fast pricing and same-day processing.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    
+                    <!-- Left Column: Direct Contact Cards -->
+                    <div class="lg:col-span-5 space-y-5">
+                        
+                        <!-- WhatsApp / Phone Card -->
+                        <a href="https://wa.me/971566768866" target="_blank" rel="noopener noreferrer" 
+                           class="flex items-start gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 hover:border-whatsapp hover:shadow-md transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-whatsapp/10 text-whatsapp flex items-center justify-center text-xl flex-shrink-0 group-hover:bg-whatsapp group-hover:text-white transition-colors">
+                                <i class="fa-brands fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Phone / WhatsApp</p>
+                                <p class="font-display text-lg font-bold text-navy mt-0.5">+971 56 676 8866</p>
+                                <p class="text-sm text-whatsapp font-medium mt-1">Click to chat on WhatsApp &rarr;</p>
+                            </div>
+                        </a>
+
+                        <!-- Email Card -->
+                        <a href="mailto:zahidhameed85@gmail.com" 
+                           class="flex items-start gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80 hover:border-gold hover:shadow-md transition-all group">
+                            <div class="w-12 h-12 rounded-xl bg-gold/10 text-gold flex items-center justify-center text-xl flex-shrink-0 group-hover:bg-gold group-hover:text-white transition-colors">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Email Address</p>
+                                <p class="font-display text-lg font-bold text-navy mt-0.5 break-all">zahidhameed85@gmail.com</p>
+                                <p class="text-sm text-slate-500 mt-1">Send PDFs or official inquiries</p>
+                            </div>
+                        </a>
+
+                        <!-- Service Hours Card -->
+                        <div class="flex items-start gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                            <div class="w-12 h-12 rounded-xl bg-navy/5 text-navy flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Service Hours</p>
+                                <p class="font-display text-lg font-bold text-navy mt-0.5">Sat &ndash; Thu, 9:00 AM &ndash; 8:00 PM GST</p>
+                                <p class="text-sm text-slate-500 mt-1">Fast responses during business hours</p>
+                            </div>
+                        </div>
+
+                        <!-- Service Area Card -->
+                        <div class="flex items-start gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200/80">
+                            <div class="w-12 h-12 rounded-xl bg-navy/5 text-navy flex items-center justify-center text-xl flex-shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Service Area</p>
+                                <p class="font-display text-lg font-bold text-navy mt-0.5">Dubai, United Arab Emirates</p>
+                                <p class="text-sm text-slate-500 mt-1">Online Service Across Dubai, Sharjah &amp; Ajman</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right Column: Interactive Quote Form -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-8 sm:p-10 shadow-sm border border-slate-200/80">
+                        <h3 class="font-display text-2xl font-bold text-navy mb-2">Send an Inquiry</h3>
+                        <p class="text-slate-600 text-sm mb-8">Fill out the details below to get a fast quote and send your request directly to WhatsApp.</p>
+
+                        <form id="quote-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="fullName" class="block text-sm font-semibold text-navy mb-1.5">Full Name *</label>
+                                    <input type="text" id="fullName" name="fullName" required placeholder="Your full name"
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-sm font-semibold text-navy mb-1.5">Phone / WhatsApp *</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="+971 5X XXX XXXX"
+                                           class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="service" class="block text-sm font-semibold text-navy mb-1.5">Service Needed *</label>
+                                <select id="service" name="service" required
+                                        class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition">
+                                    <option value="" disabled selected>Select a service...</option>
+                                    <option value="Visa & Immigration Typing">Visa &amp; Immigration Typing</option>
+                                    <option value="Emirates ID & Medical Forms">Emirates ID &amp; Medical Forms</option>
+                                    <option value="Business & Licensing Documentation">Business &amp; Licensing Documentation</option>
+                                    <option value="Civil Defence & Compliance Coordination">Civil Defence &amp; Compliance Coordination</option>
+                                    <option value="Real Estate & Ejari Support">Real Estate &amp; Ejari Support</option>
+                                    <option value="General & Corporate Typing">General &amp; Corporate Typing</option>
+                                    <option value="Other Documentation Service">Other Documentation Service</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="details" class="block text-sm font-semibold text-navy mb-1.5">Brief Details *</label>
+                                <textarea id="details" name="details" rows="4" required placeholder="Tell us what document or application you need help with..."
+                                          class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" 
+                                    class="w-full inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-white font-semibold py-4 px-6 rounded-xl shadow-md transition-all duration-200">
+                                <i class="fa-regular fa-paper-plane"></i>
+                                <span>Request Quote Now</span>
+                            </button>
+                        </form>
+
+                        <!-- Instant Success Message Box (Hidden initially) -->
+                        <div id="form-success" class="hidden mt-6 p-6 rounded-2xl bg-green-50 border border-green-200 text-center">
+                            <div class="w-12 h-12 rounded-full bg-whatsapp/15 text-whatsapp flex items-center justify-center text-2xl mx-auto mb-3">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <h4 class="font-display text-lg font-bold text-navy mb-1">Inquiry Ready!</h4>
+                            <p class="text-sm text-slate-600 mb-5">
+                                Thank you! For the fastest response, click below to send your pre-filled details straight to Zahid on WhatsApp.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                                <a id="whatsapp-prefill-btn" href="https://wa.me/971566768866" target="_blank" rel="noopener noreferrer"
+                                   class="inline-flex items-center justify-center gap-2 bg-whatsapp hover:bg-whatsapp-hover text-white font-semibold px-6 py-3 rounded-xl shadow transition">
+                                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                                    <span>Send via WhatsApp</span>
+                                </a>
+                                <button id="reset-form-btn" type="button"
+                                        class="inline-flex items-center justify-center gap-2 bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold px-6 py-3 rounded-xl transition">
+                                    Send Another
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 7. Clean Footer -->
+    <footer class="bg-navy text-slate-300 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+                
+                <!-- Brand & Bio -->
+                <div>
+                    <a href="#" class="flex items-center gap-3 mb-4">
+                        <svg class="w-9 h-9 flex-shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect width="40" height="40" rx="10" fill="#1E293B"/>
+                            <path d="M12 13.5C12 12.6716 12.6716 12 13.5 12H23L28 17V26.5C28 27.3284 27.3284 28 26.5 28H13.5C12.6716 28 12 27.3284 12 26.5V13.5Z" stroke="#FFFFFF" stroke-width="2"/>
+                            <path d="M22.5 12V17.5H28" stroke="#D97706" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M16 20H24" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M16 24H21" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-white">Sudbury</span>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-xs">
+                        Fast, reliable online typing and government documentation services in Dubai, operated by Zahid Hameed.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-display text-white font-semibold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#services" class="text-slate-400 hover:text-gold-light transition-colors">Services</a></li>
+                        <li><a href="#how-it-works" class="text-slate-400 hover:text-gold-light transition-colors">How It Works</a></li>
+                        <li><a href="#why-sudbury" class="text-slate-400 hover:text-gold-light transition-colors">Why Sudbury</a></li>
+                        <li><a href="#contact" class="text-slate-400 hover:text-gold-light transition-colors">Contact &amp; Quote</a></li>
+                    </ul>
+                </div>
+
+                <!-- Direct Contact Info -->
+                <div>
+                    <h4 class="font-display text-white font-semibold text-sm uppercase tracking-wider mb-4">Direct Contact</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-brands fa-whatsapp text-whatsapp text-base w-5 text-center"></i>
+                            <a href="tel:+971566768866" class="text-slate-300 hover:text-white transition-colors">+971 56 676 8866</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-regular fa-envelope text-gold-light text-base w-5 text-center"></i>
+                            <a href="mailto:zahidhameed85@gmail.com" class="text-slate-300 hover:text-white transition-colors break-all">zahidhameed85@gmail.com</a>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i class="fa-solid fa-location-dot text-gold-light text-base w-5 text-center mt-0.5"></i>
+                            <span class="text-slate-400">Dubai, United Arab Emirates<br><span class="text-xs">Online Service: Dubai, Sharjah &amp; Ajman</span></span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
+                <p>&copy; 2026 Sudbury. All rights reserved.</p>
+                <p>Sat&ndash;Thu, 9:00 AM &ndash; 8:00 PM GST</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 8. Floating WhatsApp Button -->
+    <a href="https://wa.me/971566768866" target="_blank" rel="noopener noreferrer" 
+       aria-label="Chat on WhatsApp with Sudbury"
+       class="whatsapp-pulse fixed bottom-6 right-6 z-50 w-14 h-14 bg-whatsapp hover:bg-whatsapp-hover text-white rounded-full shadow-xl flex items-center justify-center text-3xl transition-transform duration-200 hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Interactive JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu Toggle Logic
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    const isHidden = mobileMenu.classList.toggle('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+                    menuIcon.className = isHidden ? 'fa-solid fa-bars text-xl' : 'fa-solid fa-xmark text-xl';
+                });
+
+                mobileLinks.forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                        menuIcon.className = 'fa-solid fa-bars text-xl';
+                    });
+                });
+            }
+
+            // Quote Form Handling with Pre-filled WhatsApp Link
+            const quoteForm = document.getElementById('quote-form');
+            const formSuccess = document.getElementById('form-success');
+            const whatsappPrefillBtn = document.getElementById('whatsapp-prefill-btn');
+            const resetFormBtn = document.getElementById('reset-form-btn');
+
+            if (quoteForm && formSuccess && whatsappPrefillBtn) {
+                quoteForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const fullName = document.getElementById('fullName').value.trim();
+                    const phone = document.getElementById('phone').value.trim();
+                    const service = document.getElementById('service').value;
+                    const details = document.getElementById('details').value.trim();
+
+                    // Construct pre-filled WhatsApp message
+                    const message = `Hello Zahid, I would like a quote from Sudbury.\n\n*Name:* ${fullName}\n*Phone:* ${phone}\n*Service:* ${service}\n*Details:* ${details}`;
+                    const encodedMessage = encodeURIComponent(message);
+                    whatsappPrefillBtn.href = `https://wa.me/971566768866?text=${encodedMessage}`;
+
+                    // Show success state and hide form
+                    quoteForm.classList.add('hidden');
+                    formSuccess.classList.remove('hidden');
+                });
+            }
+
+            if (resetFormBtn && quoteForm && formSuccess) {
+                resetFormBtn.addEventListener('click', () => {
+                    quoteForm.reset();
+                    formSuccess.classList.add('hidden');
+                    quoteForm.classList.remove('hidden');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
